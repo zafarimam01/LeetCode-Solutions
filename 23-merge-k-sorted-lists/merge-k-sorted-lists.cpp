@@ -10,37 +10,23 @@
  */
 class Solution {
 public:
-    ListNode* mergeList(ListNode* l1,ListNode* l2){
-        ListNode* newList = new ListNode(0);
-        ListNode* lp = newList;
-        while(l1 != NULL && l2 != NULL){
-            if(l1->val <= l2->val){
-                lp->next = l1;
-                l1 = l1->next;
-                lp = lp->next;
-            }
-            else{
-                lp->next = l2;
-                l2 = l2->next;
-                lp = lp->next;
-            }
-        }
-        if(l1 != NULL){
-            lp->next = l1;
-        }
-        else if(l2 != NULL){
-            lp->next = l2;
-        }
-        ListNode* head = newList->next;
-        delete(newList);
-        return head;
-    }
     ListNode* mergeKLists(vector<ListNode*>& lists) {
-        if(lists.empty()) return nullptr;
-        ListNode* head = lists[0];
-        for(int i=1; i<lists.size(); ++i){
-            head = mergeList(head,lists[i]);
+        priority_queue<pair<int,ListNode*>, vector<pair<int,ListNode*>>, greater<pair<int,ListNode*>>> pq;
+        for(int i = 0; i<lists.size(); ++i){
+            if(lists[i])
+                pq.push({lists[i]->val,lists[i]});
         }
-        return head;
+        ListNode* dummy = new ListNode(0);
+        ListNode* temp = dummy;
+        while(!pq.empty()){
+            auto it = pq.top();
+            pq.pop();
+            if(it.second->next){
+                pq.push({it.second->next->val,it.second->next});
+            }
+            temp->next = it.second;
+            temp = temp->next;
+        }
+        return dummy->next;
     }
 };
