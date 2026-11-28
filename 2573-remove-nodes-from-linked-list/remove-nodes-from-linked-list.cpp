@@ -11,32 +11,17 @@
 class Solution {
 public:
     ListNode* removeNodes(ListNode* head) {
-        stack<ListNode*> st;
-        ListNode* temp = head;
-        while(temp != NULL){
-            st.push(temp);
-            temp = temp->next;
+        if(head == NULL || head->next == NULL){
+            return head;
         }
-        temp = st.top();
-        st.pop();
-        ListNode* newHead = new ListNode();
-        newHead = temp;
-        int maxNode = temp->val;
+        ListNode* newHead = removeNodes(head->next);
+        if(head->val < newHead->val){
+            return newHead;
+        }
+        else{
+            head->next = newHead;
+            return head;
+        }
 
-        while(!st.empty()){
-            temp = st.top();
-            st.pop();
-            if(temp->val < maxNode){
-                continue;
-            }
-            else{
-                ListNode* newNode = new ListNode();
-                newNode = temp;
-                newNode->next = newHead;
-                newHead = newNode;
-                maxNode = temp->val;
-            }
-        }
-        return newHead;
     }
 };
