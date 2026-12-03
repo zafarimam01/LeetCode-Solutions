@@ -5,20 +5,19 @@ public:
     Solution(vector<int>& nums) {
     
         n = nums.size();
-        for(int i=0;i<n;i++){
-            arr.push_back(nums[i]);
-        }
+        arr = nums;
     }
     
     int pick(int target) {
         int ans = 0;
-        int cnt = 1;
+        int cnt = 0;
         for(int i=0; i<n; ++i){
             if(arr[i] == target){
+                cnt++;
                 if(rand()%cnt == 0){
                     ans = i;
                 }
-                cnt++;
+              
             }
         }
         return ans;
