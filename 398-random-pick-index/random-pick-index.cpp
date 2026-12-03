@@ -1,26 +1,15 @@
 class Solution {
 public:
-    int n;
-    vector<int>arr;
+    unordered_map<int,vector<int>> mp;
     Solution(vector<int>& nums) {
-    
-        n = nums.size();
-        arr = nums;
+        for(int i=0; i<nums.size(); ++i){
+            mp[nums[i]].push_back(i);
+        }
     }
     
     int pick(int target) {
-        int ans = 0;
-        int cnt = 0;
-        for(int i=0; i<n; ++i){
-            if(arr[i] == target){
-                cnt++;
-                if(rand()%cnt == 0){
-                    ans = i;
-                }
-              
-            }
-        }
-        return ans;
+        vector<int>& v = mp[target];
+        return v[rand()%v.size()];
     }
 };
 
