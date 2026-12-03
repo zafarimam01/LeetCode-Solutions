@@ -10,19 +10,24 @@
  */
 class Solution {
 public:
-    vector<int>arr;
+    ListNode* curr;
     Solution(ListNode* head) {
-        ListNode* temp = head;
-        while(temp != NULL){
-            arr.push_back(temp->val);
-            temp = temp->next;
-        }
+        curr = head;
     }
     
     int getRandom() {
-        int n = arr.size();
-        return arr[rand()%n];
-    }
+        int cnt = 1;
+        int result = 0;
+        ListNode* temp = curr;
+        while(temp != NULL){
+            if(rand()%cnt < 1.0/cnt){
+                result = temp->val;
+            }
+            cnt++;
+            temp = temp->next;
+        }
+        return result;
+    } 
 };
 
 /**
